@@ -10,7 +10,7 @@ dotenv.config();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const MODEL_NAME = 'gemini-2.5-flash';
+const MODEL_NAME = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const ALLOWLIST = new Set([
   'ADD_CLAIM',
   'UPDATE_CLAIM_STATUS',
@@ -290,11 +290,13 @@ async function createApp() {
         return res.status(502).json({ error: 'Schema invalid for /api/agent' });
       }
 
-      // Enforce allowlist filter cleanly while preserving structure
-      const sanitizedMutations = data.mutations.map((m) => ({
-        type: ALLOWLIST.has(m.type) ? m.type : m.type,
-        payload: m.payload ?? {},
-      }));
+      // Strictly enforce the allowlist filter
+      const sanitizedMutations = data.mutations
+        .filter((m) => ALLOWLIST.has(m.type))
+        .map((m) => ({
+          type: m.type,
+          payload: m.payload ?? {},
+        }));
 
       return res.json({
         reply: data.reply,
