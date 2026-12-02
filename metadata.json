@@ -1,0 +1,6 @@
+{
+  "name": "CareerOS",
+  "description": "AI-powered Career Operating System: one shared state machine driving deterministic plan validation, metamorphic resume audit, grounded India campus-to-industry resources, hiring manager 10s X-Ray, and sycophancy-audited claim ledger.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
